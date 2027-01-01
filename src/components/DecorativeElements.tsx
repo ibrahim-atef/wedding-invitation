@@ -1,5 +1,6 @@
 import { memo, useMemo, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { FloralSprig } from './FloralSprig'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -56,63 +57,6 @@ export const Particles = memo(function Particles({ count = 22 }: { count?: numbe
   )
 })
 
-/* ---------- Line-art floral sprig ---------- */
-const leaves: [number, number, number, number][] = [
-  [28, 214, -55, 1], [36, 176, 30, 0.95], [52, 140, -70, 1], [72, 110, 5, 0.9],
-  [100, 84, -60, 0.95], [128, 58, -5, 0.85], [160, 34, -50, 0.75],
-]
-const LEAF = 'M0 0C8-10 22-10 32 0 22 10 8 10 0 0Z'
-
-function Flower({ x, y, r = 1, rot = 0 }: { x: number; y: number; r?: number; rot?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${r})`}>
-      {[0, 60, 120, 180, 240, 300].map((a) => (
-        <ellipse key={a} cx="0" cy="-11" rx="6.5" ry="12" transform={`rotate(${a})`}
-          fill="#ead5d2" fillOpacity=".55" stroke="#b69a65" strokeWidth=".9" />
-      ))}
-      {[30, 90, 150, 210, 270, 330].map((a) => (
-        <ellipse key={a} cx="0" cy="-6" rx="3.2" ry="6.5" transform={`rotate(${a})`}
-          fill="#642b3a" fillOpacity=".12" stroke="#642b3a" strokeOpacity=".5" strokeWidth=".6" />
-      ))}
-      <circle r="3.2" fill="#b69a65" />
-      <circle r="1.2" fill="#faf7f0" />
-    </g>
-  )
-}
-
-export const FloralSprig = memo(function FloralSprig({
-  className = '', delay = 0, draw = true,
-}: { className?: string; delay?: number; draw?: boolean }) {
-  const reduce = useReducedMotion()
-  const animate = draw && !reduce
-  return (
-    <svg viewBox="0 0 200 260" className={className} aria-hidden fill="none">
-      <motion.path
-        d="M10 252C42 196 28 128 92 76S160 24 186 10"
-        stroke="#b69a65" strokeWidth="1.6" strokeLinecap="round"
-        initial={animate ? { pathLength: 0 } : false}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 2.2, delay, ease: EASE }}
-      />
-      <motion.g
-        initial={animate ? { opacity: 0 } : false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.4, delay: delay + 0.9, ease: EASE }}
-      >
-        {leaves.map(([x, y, r, s], i) => (
-          <path key={i} d={LEAF} transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}
-            fill="#b69a65" fillOpacity=".16" stroke="#b69a65" strokeWidth=".9" />
-        ))}
-        <Flower x={150} y={52} r={1.05} rot={12} />
-        <Flower x={66} y={128} r={0.78} rot={-20} />
-        <Flower x={186} y={12} r={0.5} rot={30} />
-        <circle cx="20" cy="228" r="3" fill="#642b3a" fillOpacity=".55" />
-        <circle cx="108" cy="92" r="2.4" fill="#642b3a" fillOpacity=".45" />
-      </motion.g>
-    </svg>
-  )
-})
-
 /* ---------- Heart ornament ---------- */
 export function HeartOrnament({ size = 40, delay = 0, beat = true }: { size?: number; delay?: number; beat?: boolean }) {
   const reduce = useReducedMotion()
@@ -151,17 +95,16 @@ export function Divider({ className = '', tone = 'gold' }: { className?: string;
   )
 }
 
-/* ---------- Soft drifting petals for light sections ---------- */
-export function CornerSprigs({ delay = 0.3, tone }: { delay?: number; tone?: 'dark' }) {
+/* ---------- Corner branches: above the background, always behind text and links ---------- */
+export function CornerSprigs({ delay = 0.3 }: { delay?: number }) {
+  const box = 'sway pointer-events-none absolute -z-10 w-[34vw] max-w-[230px] md:max-w-[300px]'
   return (
     <>
-      <div className={`sway pointer-events-none absolute -start-3 -top-2 w-[min(34vw,14svh)] [@media(max-height:700px)]:w-[10svh] origin-top-left md:w-[min(17vw,24svh)] ${tone === 'dark' ? 'opacity-70' : ''}`}
-        style={{ animation: 'sway 9s ease-in-out infinite', transformOrigin: '0 0' }}>
-        <FloralSprig delay={delay} className="w-full -scale-x-100 rtl:scale-x-100" />
+      <div className={`${box} -start-3 -top-2`} style={{ animation: 'sway 9s ease-in-out infinite', transformOrigin: '100% 0' }}>
+        <FloralSprig delay={delay} className="w-full" />
       </div>
-      <div className="sway pointer-events-none absolute -bottom-2 -end-3 w-[min(34vw,14svh)] [@media(max-height:700px)]:w-[10svh] md:w-[min(17vw,24svh)]"
-        style={{ animation: 'sway 11s ease-in-out infinite', transformOrigin: '100% 100%' }}>
-        <FloralSprig delay={delay + 0.4} className="w-full rotate-180 -scale-x-100 rtl:scale-x-100" />
+      <div className={`${box} -bottom-2 -end-3`} style={{ animation: 'sway 11s ease-in-out infinite', transformOrigin: '0 100%' }}>
+        <FloralSprig delay={delay + 0.4} className="w-full rotate-180" />
       </div>
     </>
   )
