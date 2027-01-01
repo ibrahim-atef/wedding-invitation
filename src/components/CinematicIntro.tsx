@@ -42,14 +42,14 @@ export default function CinematicIntro({ onSkip }: { onSkip: () => void }) {
       <Particles />
       <CornerSprigs delay={0.3 * k} />
 
-      <motion.p {...fade(0.5)} className="font-calli text-[2.6rem] font-medium leading-[1.7] text-burgundy sm:text-6xl">
-        بسم الله الرحمن الرحيم
+      <motion.p {...fade(0.5)} className="whitespace-nowrap font-calli text-[clamp(2.2rem,11.6vw,4rem)] leading-[1.9] text-burgundy">
+        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
       </motion.p>
-      <motion.p {...fade(1.1)} className="mt-3 font-display text-xl font-bold text-cocoa sm:text-2xl">
+      <motion.p {...fade(1.1)} className="mt-[clamp(.75rem,2.6svh,1.5rem)] font-display text-xl font-bold text-cocoa sm:text-2xl">
         نتشرف بدعوتكم لحضور حفل زفافنا
       </motion.p>
 
-      <h1 className="mt-7 flex flex-col items-center font-serif font-light uppercase leading-[.95]"
+      <h1 className="mt-[clamp(1rem,3.2svh,2rem)] flex flex-col items-center font-serif font-light uppercase leading-[.95]"
         style={{ fontSize: 'clamp(2.7rem, 13vw, 6.5rem)', letterSpacing: '.1em' }}>
         <span className="sr-only">{config.groom} & {config.bride}</span>
         <Letters text={config.groom.toUpperCase()} delay={1.7} k={k} />
@@ -63,10 +63,10 @@ export default function CinematicIntro({ onSkip }: { onSkip: () => void }) {
         <Letters text={config.bride.toUpperCase()} delay={2.8} k={k} />
       </h1>
 
-      <motion.p {...fade(4)} className="mt-8 font-text text-lg font-bold leading-[2] text-cocoa/90 sm:text-2xl">
+      <motion.p {...fade(4)} className="mt-[clamp(1rem,3.5svh,2rem)] font-text text-lg font-bold leading-[2] text-cocoa/90 sm:text-2xl">
         لفرحنا اليوم ندعوكم،<br />بالطيب والورد نلاقيكم،<br />وبالحب والخير نشكر تهانيكم
       </motion.p>
-      <motion.p {...fade(4.4)} className="latin mt-4 text-lg tracking-[.35em] text-gold sm:text-2xl">
+      <motion.p {...fade(4.4)} className="latin mt-4 text-lg font-medium tracking-[.35em] text-[#8a6d33] sm:text-2xl">
         {config.dateDisplay}
       </motion.p>
 

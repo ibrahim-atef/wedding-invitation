@@ -155,11 +155,11 @@ export function Divider({ className = '', tone = 'gold' }: { className?: string;
 export function CornerSprigs({ delay = 0.3, tone }: { delay?: number; tone?: 'dark' }) {
   return (
     <>
-      <div className={`sway pointer-events-none absolute -start-3 -top-2 w-[34vw] max-w-[230px] origin-top-left md:max-w-[300px] ${tone === 'dark' ? 'opacity-70' : ''}`}
+      <div className={`sway pointer-events-none absolute -start-3 -top-2 w-[min(34vw,14svh)] [@media(max-height:700px)]:w-[10svh] origin-top-left md:w-[min(17vw,24svh)] ${tone === 'dark' ? 'opacity-70' : ''}`}
         style={{ animation: 'sway 9s ease-in-out infinite', transformOrigin: '0 0' }}>
         <FloralSprig delay={delay} className="w-full -scale-x-100 rtl:scale-x-100" />
       </div>
-      <div className="sway pointer-events-none absolute -bottom-2 -end-3 w-[34vw] max-w-[230px] md:max-w-[300px]"
+      <div className="sway pointer-events-none absolute -bottom-2 -end-3 w-[min(34vw,14svh)] [@media(max-height:700px)]:w-[10svh] md:w-[min(17vw,24svh)]"
         style={{ animation: 'sway 11s ease-in-out infinite', transformOrigin: '100% 100%' }}>
         <FloralSprig delay={delay + 0.4} className="w-full rotate-180 -scale-x-100 rtl:scale-x-100" />
       </div>

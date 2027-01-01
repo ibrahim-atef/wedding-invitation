@@ -6,8 +6,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const Cell = memo(function Cell({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="latin text-2xl leading-none tabular-nums text-burgundy">{label === 'يوم' ? value : pad(value)}</span>
-      <span className="mt-1.5 text-[.7rem] text-cocoa/60">{label}</span>
+      <span className="latin text-[1.7rem] leading-none tabular-nums text-burgundy sm:text-4xl">{label === 'يوم' ? value : pad(value)}</span>
+      <span className="mt-1.5 text-[.8rem] text-cocoa/75 sm:text-base">{label}</span>
     </div>
   )
 })

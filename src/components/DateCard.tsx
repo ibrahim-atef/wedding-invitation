@@ -23,7 +23,7 @@ export default function DateCard() {
           <p className={`latin ${side} tracking-[.2em]`}>{Y}</p>
         </div>
       </Reveal>
-      <Reveal delay={0.15} className="mt-12 w-full max-w-xs">
+      <Reveal delay={0.15} className="mt-12 w-full max-w-xs sm:max-w-sm">
         <div className="mx-auto mb-6 h-px w-16 bg-gold/60" />
         <Countdown />
       </Reveal>
