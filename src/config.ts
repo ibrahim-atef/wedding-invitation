@@ -2,10 +2,12 @@
 export const config = {
   bride: 'Hend',
   groom: 'Ibrahim',
-  /** Wedding day 00:00 in Cairo (Egypt is UTC+2 in January). */
-  dateISO: '2027-01-08T00:00:00+02:00',
+  /** Start of the party, Cairo time (Egypt is UTC+2 in January). Drives the date and the countdown. */
+  dateISO: '2027-01-08T19:00:00+02:00',
   timeZone: 'Africa/Cairo',
   dateDisplay: '08.01.2027',
+  /** Keep in step with the hour in dateISO. */
+  timeDisplay: 'الساعة 7 مساءً',
   mapsUrl: 'https://maps.app.goo.gl/zgbpv1cWpppr3SR87',
   /**
    * Optional background music. Drop a file you have the rights to use into
@@ -19,4 +21,4 @@ const target = new Date(config.dateISO)
 export const weddingWeekday = new Intl.DateTimeFormat('ar-EG', {
   weekday: 'long',
   timeZone: config.timeZone,
-}).format(new Date(target.getTime() + 12 * 3600_000))
+}).format(target)

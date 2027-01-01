@@ -3,6 +3,8 @@ import { config } from '../config'
 
 const TARGET = new Date(config.dateISO).getTime()
 const DAY = 86_400_000
+/** How long after the start the page still says "today". */
+const PARTY = 8 * 3_600_000
 
 export interface Countdown {
   days: number; hours: number; minutes: number; seconds: number
@@ -12,7 +14,7 @@ export interface Countdown {
 function compute(now: number): Countdown {
   const diff = TARGET - now
   if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, phase: now - TARGET < DAY ? 'today' : 'after' }
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, phase: now - TARGET < PARTY ? 'today' : 'after' }
   }
   return {
     days: Math.floor(diff / DAY),
