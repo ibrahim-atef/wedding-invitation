@@ -7,6 +7,7 @@ export default function LocationSection() {
   return (
     <Reveal className="text-center">
       <h2 className="font-display text-2xl font-bold text-burgundy sm:text-3xl">مكان فرحتنا</h2>
+      <p className="mt-2 font-display text-xl text-cocoa sm:text-2xl">{config.venueName}</p>
       <a
         href={config.mapsUrl}
         target="_blank"

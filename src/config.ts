@@ -8,6 +8,7 @@ export const config = {
   dateDisplay: '08.01.2027',
   /** Keep in step with the hour in dateISO. */
   timeDisplay: 'الساعة 7 مساءً',
+  venueName: 'قاعة أوركيد',
   mapsUrl: 'https://maps.app.goo.gl/zgbpv1cWpppr3SR87',
   /**
    * Optional background music. Drop a file you have the rights to use into
