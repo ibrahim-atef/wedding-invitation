@@ -43,7 +43,7 @@ export default function CinematicIntro({ onSkip }: { onSkip: () => void }) {
       <CornerSprigs delay={0.3 * k} />
 
       <motion.p {...fade(0.5)} className="whitespace-nowrap font-calli text-[clamp(2.2rem,11.6vw,4rem)] leading-[1.9] text-burgundy">
-        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        بسم الله الرحمن الرحيم
       </motion.p>
       <motion.p {...fade(1.1)} className="mt-[clamp(.75rem,2.6svh,1.5rem)] font-display text-xl font-bold text-cocoa sm:text-2xl">
         نتشرف بدعوتكم لحضور حفل زفافنا
