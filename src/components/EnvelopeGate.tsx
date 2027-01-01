@@ -31,8 +31,8 @@ export default function EnvelopeGate({ onOpen, onDone }: { onOpen: () => void; o
         {/* card inside */}
         <motion.div
           className="absolute inset-x-[7%] top-[6%] bottom-[6%] flex flex-col items-center justify-center rounded-md bg-ivory shadow-md"
-          animate={open ? { y: '-38%' } : { y: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
+          animate={open ? { y: '-55%', opacity: 0 } : { y: 0, opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.45, ease: EASE, opacity: { duration: 0.55, delay: 0.7, ease: 'easeIn' } }}
         >
           <span className="latin text-[clamp(1.6rem,7vw,2.4rem)] font-light uppercase tracking-[.14em] text-burgundy">{config.groom}</span>
           <span className="latin text-2xl italic text-gold">&amp;</span>
