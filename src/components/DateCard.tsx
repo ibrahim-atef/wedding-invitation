@@ -1,5 +1,6 @@
 import { config, weddingWeekday } from '../config'
 import Countdown from './Countdown'
+import LocationSection from './LocationSection'
 import { CornerSprigs, Reveal } from './DecorativeElements'
 
 const [Y, M, D] = config.dateISO.slice(0, 10).split('-').map(Number)
@@ -9,7 +10,7 @@ const month = new Intl.DateTimeFormat('ar-EG', { month: 'long', timeZone: 'UTC' 
 export default function DateCard() {
   const side = 'border-y border-gold/70 py-2 text-center font-display text-xl font-bold text-burgundy sm:text-2xl'
   return (
-    <section id="date" className="grain relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-20"
+    <section id="date" className="grain relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-24"
       style={{ background: 'linear-gradient(180deg,#f1e6d1 0%,#faf7f0 35%,#faf7f0 70%,#f4eadb 100%)' }}>
       <CornerSprigs />
       <Reveal className="w-full max-w-md">
@@ -22,10 +23,14 @@ export default function DateCard() {
           <p className={`latin ${side} tracking-[.2em]`}>{Y}</p>
         </div>
       </Reveal>
-      <Reveal delay={0.15} className="mt-14 w-full max-w-xs">
+      <Reveal delay={0.15} className="mt-12 w-full max-w-xs">
         <div className="mx-auto mb-6 h-px w-16 bg-gold/60" />
         <Countdown />
       </Reveal>
+      <div className="mt-14 w-full max-w-sm">
+        <div className="mx-auto mb-12 h-px w-16 bg-gold/60" />
+        <LocationSection />
+      </div>
     </section>
   )
 }
