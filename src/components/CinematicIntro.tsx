@@ -51,8 +51,8 @@ export default function CinematicIntro({ onSkip }: { onSkip: () => void }) {
 
       <h1 className="mt-7 flex flex-col items-center font-serif font-light uppercase leading-[.95]"
         style={{ fontSize: 'clamp(2.7rem, 13vw, 6.5rem)', letterSpacing: '.1em' }}>
-        <span className="sr-only">{config.bride} & {config.groom}</span>
-        <Letters text={config.bride.toUpperCase()} delay={1.7} k={k} />
+        <span className="sr-only">{config.groom} & {config.bride}</span>
+        <Letters text={config.groom.toUpperCase()} delay={1.7} k={k} />
         <motion.span aria-hidden className="my-3 flex items-center gap-4"
           initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1 * k, delay: 2.5 * k, ease: EASE }}>
@@ -60,7 +60,7 @@ export default function CinematicIntro({ onSkip }: { onSkip: () => void }) {
           <HeartOrnament size={40} delay={2.7 * k} />
           <span className="h-px w-10 bg-gold/70 sm:w-20" />
         </motion.span>
-        <Letters text={config.groom.toUpperCase()} delay={2.8} k={k} />
+        <Letters text={config.bride.toUpperCase()} delay={2.8} k={k} />
       </h1>
 
       <motion.p {...fade(4)} className="mt-8 font-text text-lg font-bold leading-[2] text-cocoa/90 sm:text-2xl">

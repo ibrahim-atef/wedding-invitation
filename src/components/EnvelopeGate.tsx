@@ -34,9 +34,9 @@ export default function EnvelopeGate({ onOpen, onDone }: { onOpen: () => void; o
           animate={open ? { y: '-38%' } : { y: 0 }}
           transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
         >
-          <span className="latin text-[clamp(1.6rem,7vw,2.4rem)] font-light uppercase tracking-[.14em] text-burgundy">{config.bride}</span>
-          <span className="latin text-2xl italic text-gold">&amp;</span>
           <span className="latin text-[clamp(1.6rem,7vw,2.4rem)] font-light uppercase tracking-[.14em] text-burgundy">{config.groom}</span>
+          <span className="latin text-2xl italic text-gold">&amp;</span>
+          <span className="latin text-[clamp(1.6rem,7vw,2.4rem)] font-light uppercase tracking-[.14em] text-burgundy">{config.bride}</span>
         </motion.div>
         {/* envelope body */}
         <div className="absolute inset-0 overflow-hidden rounded-lg shadow-[0_30px_60px_-20px_rgba(100,43,58,.55)]"
@@ -62,7 +62,7 @@ export default function EnvelopeGate({ onOpen, onDone }: { onOpen: () => void; o
           animate={open ? { scale: 0.2, opacity: 0 } : { scale: [1, 1.07, 1] }}
           transition={open ? { duration: 0.4 } : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <span className="latin text-[clamp(1rem,5vw,1.6rem)] font-medium italic text-burgundy">H&amp;I</span>
+          <span className="latin text-[clamp(1rem,5vw,1.6rem)] font-medium italic text-burgundy">I&amp;H</span>
         </motion.span>
       </button>
 
