@@ -28,7 +28,7 @@ export default function DateCard() {
         <Countdown />
       </Reveal>
       <div className="mt-14 w-full max-w-sm">
-        <div className="mx-auto mb-12 h-px w-16 bg-gold/60" />
+        <div className="mx-auto mb-8 h-px w-16 bg-gold/60" />
         <LocationSection />
       </div>
     </section>
